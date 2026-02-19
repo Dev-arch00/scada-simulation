@@ -1,0 +1,521 @@
+/* CSS Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Color Palette - Matching XAML Theme */
+    --color-primary: #1a1a2e;
+    --color-secondary: #16213e;
+    --color-accent: #0f3460;
+    --color-cyan: #00d4ff;
+    --color-green: #00ff88;
+    --color-text: #e0e0e0;
+    --color-text-muted: #a0a0a0;
+    --color-warning: #ffaa00;
+    --color-danger: #ff4444;
+    --color-tank-glass: rgba(0, 212, 255, 0.1);
+    --color-liquid: #00d4ff;
+    --color-bg: #0d0d1a;
+    --color-panel: #1a1a2e;
+    --color-border: #0f3460;
+    --color-input-bg: #16213e;
+
+    /* Spacing */
+    --spacing-xs: 4px;
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
+    --spacing-xl: 32px;
+
+    /* Border Radius */
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+
+    /* Shadows */
+    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.5);
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--color-bg);
+    color: var(--color-text);
+    overflow: hidden;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header */
+.scada-header {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+    padding: var(--spacing-md) var(--spacing-lg);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--color-cyan);
+    box-shadow: var(--shadow-md);
+    flex-shrink: 0;
+}
+
+.header-content h1 {
+    font-size: 28px;
+    color: var(--color-cyan);
+    text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+    margin-bottom: var(--spacing-xs);
+}
+
+.subtitle {
+    font-size: 14px;
+    color: var(--color-text-muted);
+}
+
+.header-status {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+.status-indicator {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: var(--color-secondary);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+}
+
+.status-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--color-text-muted);
+    animation: pulse 2s infinite;
+}
+
+.status-indicator.running .status-dot {
+    background: var(--color-green);
+    box-shadow: 0 0 10px var(--color-green);
+}
+
+.status-indicator.alarm .status-dot {
+    background: var(--color-danger);
+    box-shadow: 0 0 10px var(--color-danger);
+    animation: alarm-pulse 0.5s infinite;
+}
+
+.status-text {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+@keyframes alarm-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+/* Main Container */
+.scada-container {
+    display: grid;
+    grid-template-columns: 400px 1fr 350px;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md);
+    flex: 1;
+    overflow: hidden;
+}
+
+/* Panel Styles */
+.tank-panel,
+.charts-panel,
+.controls-panel {
+    background: var(--color-panel);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-md);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-md);
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.panel-title {
+    font-size: 18px;
+    color: var(--color-cyan);
+    margin-bottom: var(--spacing-md);
+    padding-bottom: var(--spacing-sm);
+    border-bottom: 1px solid var(--color-border);
+}
+
+/* Tank Panel */
+.tank-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#tank-visualization {
+    max-width: 100%;
+    max-height: 100%;
+    filter: drop-shadow(0 0 10px rgba(0, 212, 255, 0.3));
+}
+
+/* Charts Panel */
+.charts-panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.chart-container {
+    flex: 1;
+    position: relative;
+    background: var(--color-secondary);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-sm);
+    border: 1px solid var(--color-border);
+}
+
+.chart-container canvas {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+/* Controls Panel */
+.control-group {
+    background: var(--color-secondary);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-md);
+    margin-bottom: var(--spacing-md);
+    border: 1px solid var(--color-border);
+}
+
+.control-group h3 {
+    font-size: 14px;
+    color: var(--color-cyan);
+    margin-bottom: var(--spacing-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Buttons */
+.button-group {
+    display: flex;
+    gap: var(--spacing-sm);
+}
+
+.btn {
+    flex: 1;
+    padding: var(--spacing-sm) var(--spacing-md);
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-transform: uppercase;
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-success {
+    background: var(--color-green);
+    color: var(--color-primary);
+}
+
+.btn-success:hover:not(:disabled) {
+    background: #00cc6a;
+    box-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+}
+
+.btn-danger {
+    background: var(--color-danger);
+    color: white;
+}
+
+.btn-danger:hover:not(:disabled) {
+    background: #cc3333;
+    box-shadow: 0 0 10px rgba(255, 68, 68, 0.5);
+}
+
+.btn-warning {
+    background: var(--color-warning);
+    color: var(--color-primary);
+}
+
+.btn-warning:hover:not(:disabled) {
+    background: #cc8800;
+    box-shadow: 0 0 10px rgba(255, 170, 0, 0.5);
+}
+
+/* Mode Selector */
+.mode-selector {
+    display: flex;
+    gap: var(--spacing-sm);
+}
+
+.mode-option {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: var(--color-input-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.mode-option:hover {
+    background: var(--color-accent);
+}
+
+.mode-option input[type="radio"] {
+    margin-right: var(--spacing-sm);
+}
+
+.mode-option input[type="radio"]:checked + span {
+    color: var(--color-cyan);
+    font-weight: 600;
+}
+
+/* Slider Controls */
+.slider-control {
+    margin-bottom: var(--spacing-sm);
+}
+
+.slider-control label {
+    display: block;
+    font-size: 12px;
+    color: var(--color-text-muted);
+    margin-bottom: var(--spacing-xs);
+}
+
+.slider-control input[type="range"] {
+    width: 100%;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--color-input-bg);
+    outline: none;
+    -webkit-appearance: none;
+}
+
+.slider-control input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--color-cyan);
+    cursor: pointer;
+    box-shadow: 0 0 5px rgba(0, 212, 255, 0.5);
+}
+
+.slider-control input[type="range"]::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--color-cyan);
+    cursor: pointer;
+    border: none;
+    box-shadow: 0 0 5px rgba(0, 212, 255, 0.5);
+}
+
+/* PID Controls */
+.pid-details {
+    margin-bottom: var(--spacing-sm);
+}
+
+.pid-details summary {
+    cursor: pointer;
+    padding: var(--spacing-xs);
+    background: var(--color-input-bg);
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+    color: var(--color-text-muted);
+    user-select: none;
+}
+
+.pid-details summary:hover {
+    background: var(--color-accent);
+}
+
+.pid-controls {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-xs);
+    padding: var(--spacing-sm) 0;
+}
+
+.pid-input {
+    display: flex;
+    flex-direction: column;
+}
+
+.pid-input label {
+    font-size: 10px;
+    color: var(--color-text-muted);
+    margin-bottom: 2px;
+}
+
+.pid-input input {
+    padding: var(--spacing-xs);
+    background: var(--color-input-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    color: var(--color-text);
+    font-size: 12px;
+    width: 100%;
+}
+
+.pid-input input:focus {
+    outline: none;
+    border-color: var(--color-cyan);
+}
+
+/* Alarm Panel */
+.alarm-group {
+    border-color: rgba(255, 68, 68, 0.3);
+}
+
+.alarm-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+}
+
+.alarm-item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm);
+    background: var(--color-input-bg);
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    transition: all 0.3s;
+}
+
+.alarm-item.active {
+    background: rgba(255, 68, 68, 0.2);
+    border-color: var(--color-danger);
+    animation: alarm-flash 1s infinite;
+}
+
+@keyframes alarm-flash {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+.alarm-indicator {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--color-text-muted);
+    flex-shrink: 0;
+}
+
+.alarm-item.active .alarm-indicator {
+    background: var(--color-danger);
+    box-shadow: 0 0 10px var(--color-danger);
+}
+
+.alarm-text {
+    font-size: 12px;
+    color: var(--color-text-muted);
+}
+
+.alarm-item.active .alarm-text {
+    color: var(--color-danger);
+    font-weight: 600;
+}
+
+/* Status Panel */
+.status-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+}
+
+.status-item {
+    display: flex;
+    justify-content: space-between;
+    padding: var(--spacing-xs) var(--spacing-sm);
+    background: var(--color-input-bg);
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+}
+
+.status-label {
+    color: var(--color-text-muted);
+}
+
+.status-value {
+    color: var(--color-cyan);
+    font-weight: 600;
+    font-family: 'Courier New', monospace;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--color-primary);
+    border-radius: var(--radius-sm);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--color-accent);
+    border-radius: var(--radius-sm);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--color-cyan);
+}
+
+/* Responsive Design */
+@media (max-width: 1400px) {
+    .scada-container {
+        grid-template-columns: 350px 1fr 300px;
+    }
+}
+
+@media (max-width: 1200px) {
+    .scada-container {
+        grid-template-columns: 1fr;
+        overflow-y: auto;
+    }
+
+    .tank-panel,
+    .charts-panel,
+    .controls-panel {
+        min-height: 400px;
+    }
+
+    .charts-panel {
+        min-height: 500px;
+    }
+}
+
+/* Utility Classes */
+.text-cyan { color: var(--color-cyan); }
+.text-green { color: var(--color-green); }
+.text-warning { color: var(--color-warning); }
+.text-danger { color: var(--color-danger); }
+
+.hidden { display: none !important; }

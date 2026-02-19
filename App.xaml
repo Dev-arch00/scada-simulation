@@ -1,0 +1,17 @@
+<Application x:Class="ScadaTankSimulation.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             StartupUri="MainWindow.xaml">
+    <Application.Resources>
+        <ResourceDictionary>
+            <!-- Dark Purple Theme -->
+            <SolidColorBrush x:Key="PrimaryBrush" Color="#1a1a2e"/>
+            <SolidColorBrush x:Key="SecondaryBrush" Color="#16213e"/>
+            <SolidColorBrush x:Key="AccentBrush" Color="#0f3460"/>
+            <SolidColorBrush x:Key="CyanBrush" Color="#00d4ff"/>
+            <SolidColorBrush x:Key="GreenBrush" Color="#00ff88"/>
+            <SolidColorBrush x:Key="TextBrush" Color="#e0e0e0"/>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>
+

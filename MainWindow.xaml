@@ -1,0 +1,41 @@
+<Window x:Class="ScadaTankSimulation.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
+        Title="SCADA Tank Simulation - Aromatherapy Candle Production" Height="900" Width="1400"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource PrimaryBrush}"
+        WindowStyle="SingleBorderWindow"
+        ResizeMode="CanResize">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="{StaticResource SecondaryBrush}" Padding="15,10">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="⚙️" FontSize="24" Margin="0,0,15,0" VerticalAlignment="Center"/>
+                <TextBlock Text="SCADA Tank Simulation"
+                          FontSize="22"
+                          FontWeight="Bold"
+                          Foreground="{StaticResource CyanBrush}"
+                          VerticalAlignment="Center"/>
+                <TextBlock Text="  |  Aromatherapy Candle Production System"
+                          FontSize="14"
+                          Foreground="{StaticResource TextBrush}"
+                          VerticalAlignment="Center"
+                          Opacity="0.7"/>
+            </StackPanel>
+        </Border>
+
+        <!-- WebView2 Container -->
+        <Border Grid.Row="1" Background="#0a0e1a" CornerRadius="5" Margin="10">
+            <wv2:WebView2 Name="webView"
+                         DefaultBackgroundColor="#0a0e1a"
+                         Margin="0"/>
+        </Border>
+    </Grid>
+</Window>
